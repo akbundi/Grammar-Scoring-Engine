@@ -1,0 +1,597 @@
+id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+name: my
+project_id: 9cb38358-0164-4e27-87f6-2a85dd141d05
+global_imports: []
+python_global_imports: ''
+r_global_imports: ''
+requirements: []
+linux_packages: []
+environment_variables: []
+is_public: false
+organization_id: 1dc4fa21-397c-4351-8c15-38ed1c2968b6
+layers:
+- blocks:
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Analyzes audio file properties by calculating file sizes for training
+      and test sets, then visualizes the distributions
+    height: 1000
+    id: 11ccadf8-07c7-4335-9c5a-8d2b6dc881bd
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: audio_file_properties
+    parent_id: null
+    properties: {}
+    status: 1
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 1400
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Formats model predictions into submission CSV with audio IDs and
+      predicted MOS scores for 197 test samples
+    height: 1000
+    id: 12097c19-0cd3-4932-9207-fc2aa02ca1dc
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: save_submission_file
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 18000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Combines Ridge, Random Forest, and Gradient Boosting via weighted
+      averaging and stacking to create optimized ensemble MOS predictors
+    height: 1000
+    id: 1552d763-a826-4159-8a70-9b3ccdda5d6c
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: ensemble_model_training
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 12000
+    y: 5600
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates 6-panel calibration diagnostic plots analyzing prediction
+      confidence vs error, including scatter plots, calibration curves, interval coverage
+      analysis, and residual patterns with summary statistics
+    height: 1000
+    id: 16386c99-1fa7-4032-b116-f9bddf75b5f0
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: calibration_visualizations
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 20000
+    y: 8400
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Generates MOS predictions for 197 test audio samples using best weighted
+      ensemble model, handling missing features with median fallback
+    height: 1000
+    id: 1e8834dd-8105-43ef-bce1-c15e6e229879
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: generate_ensemble_predictions
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 14000
+    y: 5600
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Analyzes MOS score distribution with summary statistics and dual
+      visualization (histogram & bar chart)
+    height: 1000
+    id: 2297e610-22d9-43bc-9e74-703429e692e2
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: label_distribution_analysis
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 0
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Trains Ridge model on full training set and generates MOS predictions
+      for all 197 test audio samples, handling missing features with fallback values
+    height: 1000
+    id: 2a9efff9-da1c-48dc-a34c-db9a4596cc43
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: generate_test_predictions
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 14000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates voting ensemble with confidence scores by analyzing model
+      disagreement and prediction intervals
+    height: 1000
+    id: 35cc8f26-202d-48d3-9f9c-6b60b19ef867
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: voting_classifier_confidence
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 16000
+    y: 7000
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: "Evaluates best Ridge regression model on 20% validation split with\
+      \ RMSE, MAE, R\xB2, and correlation metrics"
+    height: 1000
+    id: 3617afd8-fa5a-458b-957c-10f7916b973b
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: model_evaluation_validation
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 12000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Stratifies test predictions into confidence tiers based on model
+      agreement and recommends submission strategy
+    height: 1000
+    id: 374709f9-9e3d-4c38-ace8-796b0ab8fc03
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: submission_strategy_analysis
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 20000
+    y: 9800
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: 'Creates three evaluation visualizations: predicted vs actual scatter
+      plot with metrics, residual plot showing error distribution, and score distribution
+      histograms for validation and test sets'
+    height: 1000
+    id: 3fe91865-bdaf-42e7-8188-08250f9dfa3a
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: evaluation_visualizations
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 16000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Extracts 13 audio features (duration, amplitude, spectral, energy,
+      RMS, silence ratio, dynamic range) from train/test WAV files
+    height: 1000
+    id: 5a1272ed-b74d-4c7e-b2d2-ad213b40c302
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: extract_audio_features
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 4000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Trains Linear Regression and Ridge models with 5-fold cross-validation
+      to predict audio MOS scores from extracted features
+    height: 1000
+    id: 5cf00582-40d6-4899-b80c-849e379f6680
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: train_baseline_models
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 6000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Visualizes model confidence metrics via 9-subplot dashboard showing
+      prediction agreement distributions, uncertainty intervals, and model disagreement
+      patterns
+    height: 1000
+    id: 5d1ce582-5871-4336-ad24-4221d3ac507c
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: confidence_visualizations
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 18000
+    y: 7000
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Trains Random Forest and Gradient Boosting models with hyperparameter
+      tuning via GridSearchCV and evaluates with 5-fold cross-validation
+    height: 1000
+    id: 7e401d5c-2cd6-4587-b973-71a173541d33
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: train_advanced_models
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 8000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Visualizes test prediction distributions stratified by confidence
+      tier with 6 subplots showing histograms, box plots, uncertainty ranges, and
+      model agreement scores
+    height: 1000
+    id: 85139e19-9203-40a7-b60e-ed6f90768b7d
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: confidence_distribution_visualizations
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 22000
+    y: 9800
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Loads train/test CSV files and audio data, inspects dataset structure,
+      MOS score statistics, and validates audio directories
+    height: 1000
+    id: c227589b-1d02-4f0c-8d7c-59249ca1b2a1
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: audio_data.load_and_explore
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 0
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Formats ensemble predictions into submission file with audio filenames
+      and MOS scores
+    height: 1000
+    id: cd991a41-d618-4beb-b9ad-3d986cb320a5
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: save_ensemble_submission
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 16000
+    y: 5600
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Evaluates prediction confidence calibration by analyzing correlation
+      between model agreement and actual errors across confidence levels, checks prediction
+      interval coverage, and validates if high-confidence predictions yield lower
+      errors.
+    height: 1000
+    id: d22db952-d109-44cf-b775-ba0f961ea7a4
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: confidence_calibration_analysis
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 18000
+    y: 8400
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Compares all four trained models (Linear, Ridge, Random Forest, Gradient
+      Boosting) with visualizations and evaluates success criteria for MOS prediction
+      task
+    height: 1000
+    id: ef2b002f-12ff-435a-b328-8328099410aa
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: final_model_summary
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 10000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates voting ensemble submission with quality tiers and confidence
+      metrics
+    height: 1000
+    id: f708ab78-996a-40cc-b8d7-babf44c10592
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: generate_final_submission
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 22000
+    y: 11200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Validates audio dataset completeness, MOS score ranges, file existence,
+      and data structure integrity
+    height: 1000
+    id: f8de53dc-bf44-4077-8860-8bd217ff66bf
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: data_integrity_validation
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 2800
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Analyzes audio file sizes and creates distribution visualizations
+      comparing training vs test sets
+    height: 1000
+    id: fa0f05e6-c066-4c68-8b4c-56a7b86be060
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: audio_files_properties
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 4200
+  - auto_size: false
+    canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    compute_settings:
+      compute_environment_type: 1
+      executor_image_id: null
+    description: Creates submission files with voting ensemble predictions and confidence
+      metrics for all 197 test samples
+    height: 1000
+    id: fb50e1b8-62c1-4d6f-ad88-43bc8c011d56
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    name: save_enhanced_submission
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 20000
+    y: 7000
+  canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+  edges:
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 13ab61af-9786-4b29-bf1f-cca1d0169278
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 7e401d5c-2cd6-4587-b973-71a173541d33
+    target: ef2b002f-12ff-435a-b328-8328099410aa
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 1c6e40fd-fb70-4808-bd92-488040ee34b4
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 5cf00582-40d6-4899-b80c-849e379f6680
+    target: 7e401d5c-2cd6-4587-b973-71a173541d33
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 2fd7aaac-9943-4524-9620-005567be3df2
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: c227589b-1d02-4f0c-8d7c-59249ca1b2a1
+    target: fa0f05e6-c066-4c68-8b4c-56a7b86be060
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 54701ebc-c186-46a7-817c-3257ee8396ef
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: d22db952-d109-44cf-b775-ba0f961ea7a4
+    target: 16386c99-1fa7-4032-b116-f9bddf75b5f0
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 5ef99ea1-2cfc-40de-9879-129de9fbfbe5
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 1e8834dd-8105-43ef-bce1-c15e6e229879
+    target: 35cc8f26-202d-48d3-9f9c-6b60b19ef867
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 60c31e2e-5030-40fc-8d1c-eb266bf28e08
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 374709f9-9e3d-4c38-ace8-796b0ab8fc03
+    target: 85139e19-9203-40a7-b60e-ed6f90768b7d
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 671bfc7b-85dc-4792-ab39-8b904c7331e6
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: d22db952-d109-44cf-b775-ba0f961ea7a4
+    target: 374709f9-9e3d-4c38-ace8-796b0ab8fc03
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 696ff45a-4230-44a8-87c0-2021a9ca6a17
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 1e8834dd-8105-43ef-bce1-c15e6e229879
+    target: cd991a41-d618-4beb-b9ad-3d986cb320a5
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 6997b719-335c-40f4-b77f-46949b5db677
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: c227589b-1d02-4f0c-8d7c-59249ca1b2a1
+    target: f8de53dc-bf44-4077-8860-8bd217ff66bf
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 7ce56353-c097-444b-8489-1c9d94baa97e
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 5a1272ed-b74d-4c7e-b2d2-ad213b40c302
+    target: 5cf00582-40d6-4899-b80c-849e379f6680
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 8684b627-8dca-45a6-83cc-44dea2eb6424
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 35cc8f26-202d-48d3-9f9c-6b60b19ef867
+    target: d22db952-d109-44cf-b775-ba0f961ea7a4
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 8c6473e5-797d-463f-9b8b-08f047d7ebea
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: ef2b002f-12ff-435a-b328-8328099410aa
+    target: 1552d763-a826-4159-8a70-9b3ccdda5d6c
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 8dd76fda-607b-4a89-accd-85626feb1a4a
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 374709f9-9e3d-4c38-ace8-796b0ab8fc03
+    target: f708ab78-996a-40cc-b8d7-babf44c10592
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 932f6708-556c-402f-9589-42a5ceeb5066
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: ef2b002f-12ff-435a-b328-8328099410aa
+    target: 3617afd8-fa5a-458b-957c-10f7916b973b
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 9819c04f-0a9e-4864-a793-7b2e95426e78
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 35cc8f26-202d-48d3-9f9c-6b60b19ef867
+    target: 5d1ce582-5871-4336-ad24-4221d3ac507c
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: 9e95aa65-c357-4f61-8085-5f75d16a3675
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 5d1ce582-5871-4336-ad24-4221d3ac507c
+    target: fb50e1b8-62c1-4d6f-ad88-43bc8c011d56
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: a9c9d968-606e-4db2-9beb-1c438bafd471
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 3617afd8-fa5a-458b-957c-10f7916b973b
+    target: 2a9efff9-da1c-48dc-a34c-db9a4596cc43
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: b3a2cba5-0f92-4e75-aa97-51642faaabd5
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: fa0f05e6-c066-4c68-8b4c-56a7b86be060
+    target: 5a1272ed-b74d-4c7e-b2d2-ad213b40c302
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: bafdc1bc-ff9c-4aef-b615-a650371e5fe3
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 2a9efff9-da1c-48dc-a34c-db9a4596cc43
+    target: 3fe91865-bdaf-42e7-8188-08250f9dfa3a
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: bb892ade-464e-4732-ade9-a9968024b1a5
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 1552d763-a826-4159-8a70-9b3ccdda5d6c
+    target: 1e8834dd-8105-43ef-bce1-c15e6e229879
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: d318e8a1-850b-45e2-b678-93d1c84159c8
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: c227589b-1d02-4f0c-8d7c-59249ca1b2a1
+    target: 11ccadf8-07c7-4335-9c5a-8d2b6dc881bd
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: e1714e64-f513-4917-81c0-be5a57ec8d14
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: c227589b-1d02-4f0c-8d7c-59249ca1b2a1
+    target: 2297e610-22d9-43bc-9e74-703429e692e2
+  - canvas_id: f34d2362-a997-41d7-a2a5-50b9b98edcdd
+    id: f558f1cb-b553-4292-853f-2fdb2cf7a413
+    layer_id: 53b055e8-d53f-48b9-a43d-3092e224206d
+    source: 3fe91865-bdaf-42e7-8188-08250f9dfa3a
+    target: 12097c19-0cd3-4932-9207-fc2aa02ca1dc
+  id: 53b055e8-d53f-48b9-a43d-3092e224206d
+  name: Development
+  type: 1
+assets: []
